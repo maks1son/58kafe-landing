@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>58КОФЕ — Specialty-кофе в Сызрани</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #E8001C;
+      --dark: #111010;
+      --darker: #0A0A0A;
+      --surface: #181818;
+      --surface2: #222222;
+      --border: #2a2a2a;
+      --text: #F5F0EB;
+      --muted: #888;
+      --cream: #F0E8D8;
+      --font: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: var(--font);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 22px; font-weight: 900; letter-spacing: 0.15em;
+      color: var(--text); text-decoration: none;
+    }
+    .logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 13px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+      background: var(--darker);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 100%, rgba(232,0,28,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 20%, rgba(232,0,28,0.05) 0%, transparent 60%);
+    }
+    .hero-tag {
+      font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .hero-tag::before, .hero-tag::after {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--red);
+    }
+    .hero h1 {
+      font-size: clamp(72px, 14vw, 160px);
+      font-weight: 900; line-height: 0.9;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      position: relative;
+    }
+    .hero h1 .accent { color: var(--red); }
+    .hero-sub {
+      margin-top: 28px;
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      max-width: 440px;
+    }
+    .hero-actions {
+      margin-top: 48px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      display: inline-block; padding: 16px 36px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all .25s;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-primary:hover { background: #c8001a; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--text); transform: translateY(-2px); }
+
+    .scroll-hint {
+      position: absolute; bottom: 40px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .scroll-hint::after { content: ''; width: 1px; height: 48px; background: var(--border); }
+    @keyframes pulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+    section { padding: 96px 48px; }
+    .section-header { margin-bottom: 64px; }
+    .section-num { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+    .section-title { font-size: clamp(36px, 5vw, 64px); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+    .section-desc { margin-top: 16px; max-width: 520px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .red-line { width: 48px; height: 3px; background: var(--red); margin-bottom: 20px; }
+
+    .about { background: var(--surface); border-top: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-text p { color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 16px; }
+    .about-text p strong { color: var(--text); }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .stat { background: var(--surface2); padding: 32px 24px; border-left: 2px solid transparent; transition: border-color .2s; }
+    .stat:hover { border-left-color: var(--red); }
+    .stat-num { font-size: 40px; font-weight: 900; color: var(--text); line-height: 1; }
+    .stat-num span { color: var(--red); }
+    .stat-label { margin-top: 6px; font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .drips { background: var(--darker); border-top: 1px solid var(--border); }
+    .drips .section-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; max-width: 1200px; margin: 0 auto; }
+    .card { background: var(--surface); padding: 36px 32px; position: relative; overflow: hidden; cursor: default; transition: background .25s; }
+    .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+    .card:hover { background: var(--surface2); }
+    .card:hover::before { transform: scaleX(1); }
+    .card-origin { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+    .card-name { font-size: 22px; font-weight: 800; line-height: 1.1; margin-bottom: 12px; }
+    .card-notes { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 24px; min-height: 42px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-size: 20px; font-weight: 900; color: var(--text); }
+    .card-tag { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; }
+    .card-badge { position: absolute; top: 20px; right: 20px; background: var(--red); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 8px; }
+
+    .merch { background: var(--surface); border-top: 1px solid var(--border); }
+    .merch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; max-width: 1200px; margin: 0 auto; }
+    .merch-card { background: var(--darker); padding: 40px 32px; transition: background .25s; position: relative; overflow: hidden; }
+    .merch-card:hover { background: var(--surface2); }
+    .merch-icon { width: 64px; height: 64px; margin-bottom: 24px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .merch-name { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .merch-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .merch-price { font-size: 22px; font-weight: 900; color: var(--text); }
+    .merch-price span { color: var(--red); }
+    .merch-btn { margin-top: 20px; display: inline-block; padding: 12px 24px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: transparent; color: var(--text); border: 1px solid var(--border); cursor: pointer; text-decoration: none; transition: all .2s; }
+    .merch-btn:hover { border-color: var(--red); color: var(--red); }
+
+    .how { background: var(--darker); border-top: 1px solid var(--border); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; max-width: 1000px; margin: 0 auto; }
+    .step { padding: 40px 32px; background: var(--surface); }
+    .step-num { font-size: 48px; font-weight: 900; color: var(--border); line-height: 1; margin-bottom: 16px; }
+    .step-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .step-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .cta-section { background: var(--red); padding: 96px 48px; text-align: center; }
+    .cta-section h2 { font-size: clamp(32px, 6vw, 72px); font-weight: 900; color: #fff; line-height: 1; margin-bottom: 24px; }
+    .cta-section p { color: rgba(255,255,255,0.75); font-size: 16px; margin-bottom: 40px; }
+    .btn-white { background: #fff; color: var(--red); display: inline-block; padding: 18px 48px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all .25s; }
+    .btn-white:hover { background: var(--dark); color: #fff; }
+
+    footer { background: var(--darker); padding: 64px 48px 40px; border-top: 1px solid var(--border); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; max-width: 1100px; margin: 0 auto 48px; }
+    .footer-logo { font-size: 28px; font-weight: 900; letter-spacing: 0.1em; margin-bottom: 12px; }
+    .footer-logo span { color: var(--red); }
+    .footer-tagline { color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a { color: var(--text); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--red); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; max-width: 1100px; margin: 0 auto; }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .socials { display: flex; gap: 16px; }
+    .socials a { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .socials a:hover { color: var(--text); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp .7s ease forwards; opacity: 0; }
+    .delay-1 { animation-delay: .1s; }
+    .delay-2 { animation-delay: .25s; }
+    .delay-3 { animation-delay: .4s; }
+    .delay-4 { animation-delay: .55s; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      section { padding: 72px 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero { padding: 100px 20px 72px; }
+      .cta-section { padding: 72px 20px; }
+      footer { padding: 48px 20px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><span>58</span>КОФЕ</a>
+  <ul class="nav-links">
+    <li><a href="#drips">Дрипы</a></li>
+    <li><a href="#merch">Мерч</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag fade-up">Specialty Coffee · Сызрань</div>
+  <h1 class="fade-up delay-1"><span class="accent">58</span>КОФЕ</h1>
+  <p class="hero-sub fade-up delay-2">
+    Мы продаём не просто кофе — мы продаём опыт.<br/>
+    Стабильный вкус, спокойный сервис, уважение к гостю.
+  </p>
+  <div class="hero-actions fade-up delay-3">
+    <a href="#drips" class="btn btn-primary">Попробовать дрипы</a>
+    <a href="#merch" class="btn btn-outline">Смотреть мерч</a>
+  </div>
+  <div class="scroll-hint fade-up delay-4">Листать</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="red-line"></div>
+      <div class="section-num">01 — О нас</div>
+      <h2 class="section-title" style="margin-bottom:28px">Кофейня,<br/>которая уважает<br/>твой вкус</h2>
+      <p><strong>58КОФЕ</strong> — это премиальная specialty-точка с эстетичным интерьером в стиле индустриального минимализма с красным акцентом.</p>
+      <p>Мы работаем с зерном напрямую, контролируем каждый этап приготовления и не идём на компромисс с качеством. Скорость имеет смысл только тогда, когда вкус в порядке.</p>
+      <p>Приходи за кофе — возвращайся за ощущением.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat"><div class="stat-num">6<span>+</span></div><div class="stat-label">Origins в линейке</div></div>
+      <div class="stat"><div class="stat-num">100<span>%</span></div><div class="stat-label">Specialty зерно</div></div>
+      <div class="stat"><div class="stat-num">58</div><div class="stat-label">Наш номер</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Уважение к гостю</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="drips" id="drips">
+  <div class="section-header" style="max-width:1200px;margin:0 auto 48px;">
+    <div>
+      <div class="red-line"></div>
+      <div class="section-num">02 — Дрипы</div>
+      <h2 class="section-title">Specialty<br/>в каждом пакете</h2>
+      <p class="section-desc">Индивидуальные дрип-пакеты с отборным зерном — просто залей горячей водой и получи фильтр-кофе как в лучших specialty-барах.</p>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-origin">Эфиопия · Иргачиф</div>
+      <div class="card-name">Иргачиф Натурал</div>
+      <div class="card-notes">Черника, жасмин, тёмный шоколад. Яркая кислотность, насыщенный аромат, долгое послевкусие.</div>
+      <div class="card-footer"><div class="card-price">220 ₽</div><div class="card-tag">Натуральная обработка</div></div>
+    </div>
+    <div class="card">
+      <div class="card-origin">Колумбия · Уила</div>
+      <div class="card-name">Уила Вашед</div>
+      <div class="card-notes">Карамель, молочный шоколад, красное яблоко. Мягкий, сбалансированный, идеален для утра.</div>
+      <div class="card-footer"><div class="card-price">200 ₽</div><div class="card-tag">Мытая обработка</div></div>
+    </div>
+    <div class="card">
+      <div class="card-origin">Бразилия · Серрадо</div>
+      <div class="card-name">Серрадо Пулпд</div>
+      <div class="card-notes">Лесной орех, какао, коричневый сахар. Плотное тело, низкая кислотность — классика specialty.</div>
+      <div class="card-footer"><div class="card-price">180 ₽</div><div class="card-tag">Полная обработка</div></div>
+    </div>
+    <div class="card">
+      <div class="card-origin">Кения · Кирияга</div>
+      <div class="card-name">Кирияга АА</div>
+      <div class="card-notes">Чёрная смородина, цедра апельсина, клюква. Комплексный, яркий, непохожий ни на что.</div>
+      <div class="card-footer"><div class="card-price">240 ₽</div><div class="card-tag">Двойная ферментация</div></div>
+    </div>
+    <div class="card">
+      <div class="card-origin">Гватемала · Антигуа</div>
+      <div class="card-name">Антигуа Вашед</div>
+      <div class="card-notes">Тростниковый сахар, миндаль, персик. Лёгкая, цветочная, с приятной кислинкой в финале.</div>
+      <div class="card-footer"><div class="card-price">195 ₽</div><div class="card-tag">Мытая обработка</div></div>
+    </div>
+    <div class="card">
+      <div class="card-badge">Лимитед</div>
+      <div class="card-origin">Йемен · Хайма</div>
+      <div class="card-name">Хайма Анаэроб</div>
+      <div class="card-notes">Финики, ром, тёмная вишня, специи. Сезонная позиция — количество строго ограничено.</div>
+      <div class="card-footer"><div class="card-price">290 ₽</div><div class="card-tag">Анаэробная</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="section-header" style="max-width:1000px;margin:0 auto 48px;text-align:center;">
+    <div class="red-line" style="margin:0 auto 16px;"></div>
+    <div class="section-num">03 — Как заварить</div>
+    <h2 class="section-title">Проще, чем кажется</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01</div><div class="step-title">Нагрей воду</div><div class="step-desc">Идеальная температура — 92–96°C. Кипяток перед заваркой чуть остуди.</div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">Установи дрип</div><div class="step-desc">Поставь дрип-пакет на кружку, сложи стороны по краю — он держится сам.</div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Залей воду</div><div class="step-desc">Медленно налей 200–220 мл воды круговыми движениями. Подожди 3–4 минуты.</div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">Наслаждайся</div><div class="step-desc">Убери пакет — кофе готов. Никакого оборудования, только вкус.</div></div>
+  </div>
+</section>
+
+<section class="merch" id="merch">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="red-line"></div>
+      <div class="section-num">04 — Мерч</div>
+      <h2 class="section-title">Носи<br/>58КОФЕ</h2>
+      <p class="section-desc">Фирменный мерч с брутальной эстетикой индустриального минимализма — для тех, кто разделяет наш взгляд на кофе.</p>
+    </div>
+    <div class="merch-grid">
+      <div class="merch-card"><div class="merch-icon">☕</div><div class="merch-name">Кружка 58</div><div class="merch-desc">Керамика 350 мл. Матовое покрытие, красный логотип 58КОФЕ. Для тех, кто начинает утро правильно.</div><div class="merch-price"><span>490</span> ₽</div><a href="#" class="merch-btn">В корзину</a></div>
+      <div class="merch-card"><div class="merch-icon">🫙</div><div class="merch-name">Термос 58</div><div class="merch-desc">Нержавеющая сталь 500 мл, двойные стенки. Держит тепло 12 часов. Минималистичный дизайн с гравировкой.</div><div class="merch-price"><span>1 290</span> ₽</div><a href="#" class="merch-btn">В корзину</a></div>
+      <div class="merch-card"><div class="merch-icon">🛍</div><div class="merch-name">Шопер 58</div><div class="merch-desc">Плотный хлопок 220 г/м², чёрный. Принт: крупный логотип 58КОФЕ. Вмещает всё, что нужно.</div><div class="merch-price"><span>390</span> ₽</div><a href="#" class="merch-btn">В корзину</a></div>
+      <div class="merch-card"><div class="merch-icon">👕</div><div class="merch-name">Футболка 58</div><div class="merch-desc">100% хлопок, оверсайз крой. Небольшой логотип на груди. Чёрная. Размеры S–XL.</div><div class="merch-price"><span>890</span> ₽</div><a href="#" class="merch-btn">В корзину</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Попробуй 58КОФЕ<br/>дома</h2>
+  <p>Закажи дрипы с доставкой или забери в кофейне на Советской</p>
+  <a href="#drips" class="btn-white">Выбрать дрипы</a>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><span>58</span>КОФЕ</div>
+      <p class="footer-tagline">Specialty-кофейня в Сызрани. Индустриальный минимализм, красный акцент, безупречный вкус.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#drips">Дрипы</a></li>
+        <li><a href="#merch">Мерч</a></li>
+        <li><a href="#about">О нас</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <ul>
+        <li><a href="#">Сызрань, ул. Советская</a></li>
+        <li><a href="#">Ежедневно 8:00–21:00</a></li>
+        <li><a href="#">@58kafe</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 58КОФЕ — Все права защищены</div>
+    <div class="socials">
+      <a href="#">ВКонтакте</a>
+      <a href="#">Telegram</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
